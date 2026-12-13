@@ -1,5 +1,5 @@
 # Taxonomic description curves of major lineages are influenced by biological and societal factors
-# 
+#
 # These scripts use the taxon description dates data from LifeGate assembled by
 # Martin Freiberg to visualize cumulative descriptions, calculate fitted curves, and link
 # them to potential predictors.
@@ -29,7 +29,7 @@
 # 1 Visualize LifeGate description dates###########################################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(rotl) # get open source phylogenies
 library(ape) # plot phylogenies nicely
@@ -720,7 +720,7 @@ for (i in seq_len(nrow(speeds) - 10)) {
 # 2 Approximate distribution of description dates using functions##################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(rethinking) # approximate description times with functions
 library(png) # plot icons of taxonomic groups
@@ -1545,7 +1545,7 @@ for (i in groupsVec) {
 # 3 Source distribution data from GBIF#############################################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table)
 library(RJSONIO)
 library(rgbif)
@@ -2131,18 +2131,15 @@ resSpecsTable[, c("europe_north_america_cont", "europe_usa_canada_russia_country
 # 4 Source body size data from Ulrich Brose's lab##################################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large data sets
 library(RJSONIO) # read json
 
 # clear workspace
 rm(list = ls())
 
-# set working directory
-setwd(paste0(.brd, "taxonomy"))
-
-# load help functions
-source("taxonomy help functions.R")
+# get scripts for data processing
+source(paste0(.brd, "taxonomy/taxonomy help functions.R"))
 
 # set working directory
 setwd(paste0(.brd, "taxon description dates"))
@@ -2415,7 +2412,7 @@ fwrite(datSummary, file = "groupsLengthSize.txt")
 # 5 Source data from BiL explorer##################################################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(RSelenium) # for web scraping
 library(doParallel)
@@ -2423,11 +2420,8 @@ library(doParallel)
 # clear workspace
 rm(list = ls())
 
-# set working directory
-setwd(paste0(.brd, "taxonomy"))
-
-# load help functions
-source("taxonomy help functions.R")
+# get scripts for data processing
+source(paste0(.brd, "taxonomy/taxonomy help functions.R"))
 
 # set working directory
 setwd(paste0(.brd, "taxon description dates"))
@@ -2800,7 +2794,7 @@ fwrite(names, file = "groupsLitTaxonomy.txt")
 # 6 Source measure of public interest based on Wikipedia article lengths and Google hits###########
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(RSelenium) # web scraping
 
@@ -2861,7 +2855,7 @@ fwrite(res, "groupsWebOccurrences.txt")
 # 7 Analyse taxon description data#################################################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(openxlsx) # handle excel files
 library(rethinking) # Bayesian inference
@@ -3480,7 +3474,7 @@ res2 <- as.data.table(summary(fit2))
 
 # Entry point ###################################
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(openxlsx) # handle excel files
 library(rethinking) # Bayesian inference
@@ -3502,7 +3496,7 @@ setwd(paste0(.brd, "taxon description dates"))
 # 8 Compare species numbers between LifeGate, GBIF, and CoL#######################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(RSelenium) # for web scraping
 library(RJSONIO)
@@ -3638,7 +3632,7 @@ dat[(!is.na(ratioGBIF) & (ratioGBIF > 1.25 | ratioGBIF < 0.75)) & (!is.na(ratioC
 # 9 Get Lepidoptera and Bryophyta names from GBIF and CoL#########################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 library(RSelenium) # for web scraping
 
@@ -4140,7 +4134,7 @@ fwrite(Bryo, file = "Bryophyta GBIF and CoL.gz")
 # 10 Compare checked species numbers for Lepidoptera and Bryophyta#################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 
 # clear workspace
@@ -4169,7 +4163,7 @@ lines(bryo2$V1, bryo2$V2, lwd = 2, col = "red")
 # 11 Create additional graphs showing relationships between specific variables#####################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table) # handle large datasets
 
 # clear workspace

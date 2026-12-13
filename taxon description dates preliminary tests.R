@@ -10,7 +10,7 @@
 # 1 Visualize data from LCVP and total numbers sent by LifeGate####################################
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table)
 library(RColorBrewer)
 
@@ -68,7 +68,7 @@ lines(lcvp2, type = "o", col = brewer.pal(8, "Accent")[2], lwd = 2)
 #   1000 yet undescribed vascular plant species", https://doi.org/10.1093/aob/mcad106##############
 nextScript <- NULL
 
-# load in libraries
+# load libraries
 library(data.table)
 library(RColorBrewer)
 library(taxize)
@@ -78,12 +78,9 @@ library(brms)
 # clear workspace
 rm(list = ls())
 
-# set working directory
-setwd(paste0(.brd, "taxonomy"))
-
-# load help functions
-source("taxonomy help functions.R")
-source("taxonomy author normalization.R")
+# get scripts for data processing
+source(paste0(.brd, "taxonomy/taxonomy help functions.R"))
+source(paste0(.brd, "taxonomy/taxonomy author normalization.R"))
 
 # function to retrieve basionyms from POWO or year of first publication
 POWOSearch <- function(ipniid, basionymSearch = TRUE, authCompThr = 0.4) {
